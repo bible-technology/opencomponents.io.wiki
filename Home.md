@@ -102,6 +102,8 @@ On the main page, the block with **components** and **apps** will be empty, sinc
 
 3. Go to Deploys, then click on **Trigger deploy**, then **Clear cache and deploy site**
 
+   **Note:** During the initial build, prisma should run the `generate` command. In case it doesn't, then in _Build settings_, change the build command to `npx prisma generate && yarn build` and deploy again.
+
 4. After the initial build is successful, we need to replace `DATABASE_URL` with the `Connection pooling` link.\
 Just replace the variable in `DATABASE_URL` with the Supabase Connection Pooling connection string
 
