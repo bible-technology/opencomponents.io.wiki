@@ -98,7 +98,6 @@ On the main page, the block with **components** and **apps** will be empty, sinc
    4. In _Enviroment variables_, you need to create the following environment variables
       - DATABASE_URL: the Supabase connection string (not the Connection Pooling one)
       - GITHUB_TOKEN: the token that you created earlier
-      - NODE_VERSION: `16`
 
 3. Go to Deploys, then click on **Trigger deploy**, then **Clear cache and deploy site**
 
