@@ -20,7 +20,8 @@ _To get lists of apps and components from GitHub, using GraphQL queries, we need
 _In this case, be advised to not use special characters, as they interfere with our URI_
    5. Hit **Create new project**\
 _Wait till the database and API endpoints have been provisioned_
-   6. Go to Settings (the cog) and click on Database. Scroll down till you see _Connection string_
+   6. Go to Settings (the cog) and click on Database. Scroll down till you see _Connection string_\
+      *Let's call this the 'simple connection string'*
    7. Click on **URI**, then copy this somewhere in a text editor
    8. Replace `[YOUR-PASSWORD]` with the password that you created earlier
    9. Scroll down to _Connection Pooling_
@@ -96,18 +97,29 @@ On the main page, the block with **components** and **apps** will be empty, sinc
    2. Click on **Build & deploy**
    3. The _Build image_ should be 'Ubuntu Focal 20.04'. If not, change it accordingly.
    4. In _Enviroment variables_, you need to create the following environment variables
-      - DATABASE_URL: the Supabase connection string (not the Connection Pooling one)
+      - DATABASE_URL: the Supabase 'simple connection string' (not the Connection Pooling one)
       - GITHUB_TOKEN: the token that you created earlier
 
 3. Go to Deploys, then click on **Trigger deploy**, then **Clear cache and deploy site**
 
-   **Important Note:** During the initial build, prisma should run the `generate` command. In case it doesn't, then in _Build settings_, change the build command to `npx prisma generate && yarn build` and deploy again. After the build, change it back to just `yarn build`.
-You also need to do this when you make changes to the database structure (through the file `schema.prisma`). Otherwise, the changes will not be reflected in the code.
+   **Important Note:** During the initial build, prisma should populate the database. In case you run into errors because it didn't, follow the procedure under [Database migrations](#database-migrations)
 
 4. After the initial build is successful, we need to replace `DATABASE_URL` with the `Connection pooling` link.\
 Just replace the variable in `DATABASE_URL` with the Supabase Connection Pooling connection string
 
-5. Trigger a new deploy, as stated under 3. 
+5. Finish by triggering a new deploy.
+
+### Database migrations
+In case there have been changes to the database structure (through the file `schema.prisma`), make the following temporary changes:
+- Go to *Site Settings*, *Build & deploy*
+- Click on **Edit settings**, under *Build settings*
+- Change the *Build command* to `npx prisma generate && yarn build`
+- Click on **Save**
+- Click on **Edit variables**, under *Environment variables*
+- Change the *Database URL* to the 'simple connection string'
+- Click on **Save**
+
+After you have successfully re-deployed the site, you need to revert these changes.
     
 [More about Prism and Supabase](https://dev.to/prisma/set-up-a-free-postgresql-database-on-supabase-to-use-with-prisma-3pk6)
 
