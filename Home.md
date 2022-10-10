@@ -97,8 +97,9 @@ On the main page, the block with **components** and **apps** will be empty, sinc
    2. Click on **Build & deploy**
    3. The _Build image_ should be 'Ubuntu Focal 20.04'. If not, change it accordingly.
    4. In _Enviroment variables_, you need to create the following environment variables
-      - DATABASE_URL: the Supabase 'simple connection string' (not the Connection Pooling one)
-      - GITHUB_TOKEN: the token that you created earlier
+      - `DATABASE_URL`: the Supabase 'simple connection string' (not the Connection Pooling one)
+      - `GITHUB_TOKEN`: the token that you created earlier
+      - `NODE_VERSION`: `16`
 
 3. Go to Deploys, then click on **Trigger deploy**, then **Clear cache and deploy site**
 
